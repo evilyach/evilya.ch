@@ -15,7 +15,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  /* Only apply when the user hasn't explicitly chosen light */
+  :root:not([data-theme="light"]) {
     --bg: #111111;
     --bg-subtle: #1e1e1e;
     --fg: #e8e8e8;
@@ -26,6 +27,36 @@
     --danger: #f87171;
     --success: #4ade80;
   }
+}
+
+/* Explicit dark override (user toggled) */
+:root[data-theme="dark"] {
+  --bg: #111111;
+  --bg-subtle: #1e1e1e;
+  --fg: #e8e8e8;
+  --fg-muted: #888888;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --border: #2e2e2e;
+  --danger: #f87171;
+  --success: #4ade80;
+}
+
+/* ── Theme toggle button ─────────────────────────────────────────────────── */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--fg-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 0.2rem 0.45rem;
+}
+
+.theme-toggle:hover {
+  border-color: var(--fg-muted);
+  color: var(--fg);
 }
 
 /* ── Reset & base ──────────────────────────────────────────────────────── */
