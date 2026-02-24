@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Admin{% endblock %} — Admin Panel</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container">
+      <a class="site-name" href="/admin">Admin Panel</a>
+      <nav>
+        <a href="/admin">Dashboard</a>
+        <a href="/admin/posts">Posts</a>
+        <a href="/admin/posts/new">New Post</a>
+        <a href="/" target="_blank">View Site</a>
+        <a href="/admin/logout">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

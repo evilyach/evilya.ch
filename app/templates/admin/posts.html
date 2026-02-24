@@ -1,0 +1,69 @@
+{% extends "admin/base.html" %}
+{% block title %}Posts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Posts</h1>
+  <a href="/admin/posts/new" class="btn btn-primary">New Post</a>
+</div>
+
+{% if posts %}
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Status</th>
+      <th>Views</th>
+      <th>Created</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for post in posts %}
+    <tr>
+      <td>
+        {% if post.published %}
+          <a href="/blog/{{ post.slug }}" target="_blank">{{ post.title }}</a>
+        {% else %}
+          {{ post.title }}
+        {% endif %}
+      </td>
+      <td>
+        {% if post.published %}
+          <span class="badge badge-success">Published</span>
+        {% else %}
+          <span class="badge badge-draft">Draft</span>
+        {% endif %}
+      </td>
+      <td>{{ post.views_count }}</td>
+      <td>
+        <time datetime="{{ post.created_at.strftime('%Y-%m-%d') }}">
+          {{ post.created_at.strftime('%Y-%m-%d') }}
+        </time>
+      </td>
+      <td class="actions">
+        <a href="/admin/posts/{{ post.id }}/edit" class="btn btn-sm">Edit</a>
+
+        <form method="post" action="/admin/posts/{{ post.id }}/toggle" style="display:inline">
+          <button type="submit" class="btn btn-sm btn-secondary">
+            {% if post.published %}Unpublish{% else %}Publish{% endif %}
+          </button>
+        </form>
+
+        <form
+          method="post"
+          action="/admin/posts/{{ post.id }}/delete"
+          style="display:inline"
+          onsubmit="return confirm('Delete «{{ post.title }}»? This cannot be undone.')"
+        >
+          <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty-state">No posts yet. <a href="/admin/posts/new">Create your first post.</a></p>
+{% endif %}
+{% endblock %}

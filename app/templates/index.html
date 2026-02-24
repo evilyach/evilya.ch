@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site_title }} — About{% endblock %}
+
+{% block content %}
+<section class="resume">
+
+  <div class="resume-hero">
+    <h1>Your Name</h1>
+    <p class="tagline">Software Engineer · Writer · Open-source enthusiast</p>
+    <div class="social-links">
+      <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://career.habr.com/yourprofile" target="_blank" rel="noopener">Habr Career</a>
+      <a href="https://github.com/yourprofile" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:you@example.com">Email</a>
+    </div>
+  </div>
+
+  <div class="resume-section">
+    <h2>About</h2>
+    <p>
+      Write a few sentences about yourself here. What you do, what you care about,
+      what you're currently working on.
+    </p>
+  </div>
+
+  <div class="resume-section">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <strong>Senior Software Engineer</strong>
+        <span class="job-company">Acme Corp</span>
+        <span class="job-period">2022 — present</span>
+      </div>
+      <p>Brief description of your role, responsibilities, and key achievements.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <strong>Software Engineer</strong>
+        <span class="job-company">Another Company</span>
+        <span class="job-period">2019 — 2022</span>
+      </div>
+      <p>Brief description of your role, responsibilities, and key achievements.</p>
+    </div>
+
+  </div>
+
+  <div class="resume-section">
+    <h2>Education</h2>
+    <div class="job">
+      <div class="job-header">
+        <strong>B.Sc. Computer Science</strong>
+        <span class="job-company">Your University</span>
+        <span class="job-period">2015 — 2019</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="resume-section">
+    <h2>Skills</h2>
+    <ul class="skills-list">
+      <li>Python</li>
+      <li>FastAPI</li>
+      <li>PostgreSQL</li>
+      <li>Docker</li>
+      <li>JavaScript</li>
+      <li>Linux</li>
+    </ul>
+  </div>
+
+</section>
+{% endblock %}

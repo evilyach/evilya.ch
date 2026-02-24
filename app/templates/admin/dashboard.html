@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-value">{{ total_views }}</div>
+    <div class="stat-label">Total Page Views</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ unique_visitors }}</div>
+    <div class="stat-label">Unique Visitors</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ published_posts }}</div>
+    <div class="stat-label">Published Posts</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ total_posts }}</div>
+    <div class="stat-label">Total Posts</div>
+  </div>
+</div>
+
+<section class="dashboard-section">
+  <h2>Top Posts by Views</h2>
+  {% if top_posts %}
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Views</th>
+        <th>Published</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for post in top_posts %}
+      <tr>
+        <td>
+          <a href="/blog/{{ post.slug }}" target="_blank">{{ post.title }}</a>
+        </td>
+        <td>{{ post.views_count }}</td>
+        <td>
+          {% if post.published %}
+            <span class="badge badge-success">Published</span>
+          {% else %}
+            <span class="badge badge-draft">Draft</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty-state">No published posts yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
