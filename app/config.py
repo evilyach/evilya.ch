@@ -5,11 +5,11 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_url: str = "postgresql+asyncpg://blog:blogpass@localhost:5432/blog"
-    secret_key: str = "change-me"
-    ip_salt: str = "change-me-too"
+    secret_key: str
+    ip_salt: str
 
     admin_username: str = "admin"
-    admin_password_hash: str = ""
+    admin_password_hash: str
 
     site_title: str = "My Personal Website"
     site_url: str = "http://localhost:8000"
