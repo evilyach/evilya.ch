@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi.templating import Jinja2Templates
 
@@ -13,7 +13,7 @@ templates.env.globals["site_url"] = settings.site_url
 
 
 def _now():
-    return datetime.utcnow()
+    return datetime.now(timezone.utc)
 
 
 templates.env.globals["now"] = _now
