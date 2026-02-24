@@ -12,7 +12,9 @@ class Post(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     title: Mapped[str] = mapped_column(String(500), nullable=False)
-    slug: Mapped[str] = mapped_column(String(500), unique=True, index=True, nullable=False)
+    slug: Mapped[str] = mapped_column(
+        String(500), unique=True, index=True, nullable=False
+    )
     content: Mapped[str] = mapped_column(Text, nullable=False)
     excerpt: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     published: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)

@@ -15,9 +15,12 @@ router = APIRouter(prefix="/admin")
 
 # ── Auth ────────────────────────────────────────────────────────────────────
 
+
 @router.get("/login", response_class=HTMLResponse)
 async def login_page(request: Request):
-    return templates.TemplateResponse("admin/login.html", {"request": request, "error": None})
+    return templates.TemplateResponse(
+        "admin/login.html", {"request": request, "error": None}
+    )
 
 
 @router.post("/login")
@@ -54,6 +57,7 @@ async def logout():
 
 
 # ── Dashboard ───────────────────────────────────────────────────────────────
+
 
 @router.get("", response_class=HTMLResponse)
 async def dashboard(
@@ -100,6 +104,7 @@ async def dashboard(
 
 # ── Posts list ──────────────────────────────────────────────────────────────
 
+
 @router.get("/posts", response_class=HTMLResponse)
 async def posts_list(
     request: Request,
@@ -108,10 +113,13 @@ async def posts_list(
 ):
     result = await db.execute(select(Post).order_by(Post.created_at.desc()))
     posts = result.scalars().all()
-    return templates.TemplateResponse("admin/posts.html", {"request": request, "posts": posts})
+    return templates.TemplateResponse(
+        "admin/posts.html", {"request": request, "posts": posts}
+    )
 
 
 # ── Create post ─────────────────────────────────────────────────────────────
+
 
 @router.get("/posts/new", response_class=HTMLResponse)
 async def new_post_form(request: Request, admin: str = Depends(get_admin_user)):
@@ -157,6 +165,7 @@ async def create_post(
 
 
 # ── Edit post ────────────────────────────────────────────────────────────────
+
 
 @router.get("/posts/{post_id}/edit", response_class=HTMLResponse)
 async def edit_post_form(
@@ -218,6 +227,7 @@ async def update_post(
 
 # ── Delete post ──────────────────────────────────────────────────────────────
 
+
 @router.post("/posts/{post_id}/delete")
 async def delete_post(
     post_id: int,
@@ -234,6 +244,7 @@ async def delete_post(
 
 
 # ── Toggle publish ───────────────────────────────────────────────────────────
+
 
 @router.post("/posts/{post_id}/toggle")
 async def toggle_publish(

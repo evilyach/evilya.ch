@@ -17,7 +17,10 @@ class AnalyticsMiddleware(BaseHTTPMiddleware):
         response = await call_next(request)
 
         path = request.url.path
-        if not any(path.startswith(p) for p in SKIP_PREFIXES) and request.method == "GET":
+        if (
+            not any(path.startswith(p) for p in SKIP_PREFIXES)
+            and request.method == "GET"
+        ):
             ip = request.client.host if request.client else "unknown"
             ua = request.headers.get("user-agent", "")[:512]
             try:

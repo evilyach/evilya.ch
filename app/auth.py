@@ -27,12 +27,16 @@ def create_access_token(data: dict) -> str:
 
 def decode_token(token: str) -> Optional[dict]:
     try:
-        return jwt.decode(token, settings.secret_key, algorithms=[settings.jwt_algorithm])
+        return jwt.decode(
+            token, settings.secret_key, algorithms=[settings.jwt_algorithm]
+        )
     except JWTError:
         return None
 
 
-def get_admin_user(request: Request, access_token: Optional[str] = Cookie(default=None)):
+def get_admin_user(
+    request: Request, access_token: Optional[str] = Cookie(default=None)
+):
     if not access_token:
         raise HTTPException(
             status_code=status.HTTP_302_FOUND,

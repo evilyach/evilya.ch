@@ -53,7 +53,9 @@ async def main() -> None:
 
         session.add(TEST_POST)
         await session.commit()
-        logger.info("Created test post: '%s' (slug: %s)", TEST_POST.title, TEST_POST.slug)
+        logger.info(
+            "Created test post: '%s' (slug: %s)", TEST_POST.title, TEST_POST.slug
+        )
 
 
 if __name__ == "__main__":

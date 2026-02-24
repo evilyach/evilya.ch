@@ -16,20 +16,19 @@ def configure_logging() -> None:
     if any(isinstance(h, logging.handlers.RotatingFileHandler) for h in root.handlers):
         return
 
-    settings.log_dir.mkdir(exist_ok=True)
+    log = settings.log
+    log.dir.mkdir(exist_ok=True)
 
     file_handler = logging.handlers.RotatingFileHandler(
-        settings.log_dir / settings.log_file,
-        maxBytes=settings.log_max_bytes,
-        backupCount=settings.log_backup_count,
+        log.dir / log.file,
+        maxBytes=log.max_bytes,
+        backupCount=log.backup_count,
         encoding="utf-8",
     )
-    file_handler.setFormatter(
-        logging.Formatter(settings.log_format, datefmt=settings.log_date_format)
-    )
+    file_handler.setFormatter(logging.Formatter(log.format, datefmt=log.date_format))
     root.addHandler(file_handler)
 
-    log_level = int(settings.log_level)
+    log_level = int(log.level)
     root.setLevel(log_level)
 
     # SQLAlchemy engine level is always one step above global, capped at ERROR

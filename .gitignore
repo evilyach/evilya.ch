@@ -1,6 +1,7 @@
-# Environment
+# Environment / Config
 .env
 *.env
+config.yaml
 
 # Python
 __pycache__/
