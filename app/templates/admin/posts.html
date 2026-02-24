@@ -54,7 +54,8 @@
           method="post"
           action="/admin/posts/{{ post.id }}/delete"
           style="display:inline"
-          onsubmit="return confirm('Delete «{{ post.title }}»? This cannot be undone.')"
+          data-title="{{ post.title }}"
+          onsubmit="return confirm('Delete \u00AB' + this.dataset.title + '\u00BB? This cannot be undone.')"
         >
           <button type="submit" class="btn btn-sm btn-danger">Delete</button>
         </form>
