@@ -1,5 +1,9 @@
+import logging
+
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
+
+logger = logging.getLogger(__name__)
 
 from app.database import AsyncSessionLocal
 from app.models import PageView
@@ -21,6 +25,6 @@ class AnalyticsMiddleware(BaseHTTPMiddleware):
                     session.add(PageView(path=path, ip_hash=hash_ip(ip), user_agent=ua))
                     await session.commit()
             except Exception:
-                pass  # Never let analytics break the response
+                logger.warning("Analytics write failed", exc_info=True)
 
         return response
