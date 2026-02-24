@@ -39,9 +39,9 @@ async def rss_feed(db: AsyncSession = Depends(get_db)):
         fe.link(href=f"{settings.site_url}/blog/{post.slug}")
         summary = post.excerpt or auto_excerpt(post.content)
         fe.summary(summary)
-        pub_date = post.created_at.replace(tzinfo=timezone.utc)
+        pub_date = post.created_at.astimezone(timezone.utc)
         fe.published(pub_date)
-        fe.updated(post.updated_at.replace(tzinfo=timezone.utc))
+        fe.updated(post.updated_at.astimezone(timezone.utc))
 
     rss_str = fg.rss_str(pretty=True)
     return Response(content=rss_str, media_type="application/rss+xml")
