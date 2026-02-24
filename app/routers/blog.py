@@ -1,25 +1,47 @@
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
-from app.templates import templates
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.models import Post
+from app.templates import templates
 from app.utils import render_markdown
 
 router = APIRouter(prefix="/blog")
 
+PAGE_SIZE = 10
+
 
 @router.get("", response_class=HTMLResponse)
-async def blog_index(request: Request, db: AsyncSession = Depends(get_db)):
+async def blog_index(
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+    page: int = Query(default=1, ge=1),
+):
+    total: int = await db.scalar(
+        select(func.count()).select_from(Post).where(Post.published == True)
+    )
+    total_pages = max(1, (total + PAGE_SIZE - 1) // PAGE_SIZE)
+    page = min(page, total_pages)
+
     result = await db.execute(
         select(Post)
         .where(Post.published == True)
         .order_by(Post.created_at.desc())
+        .offset((page - 1) * PAGE_SIZE)
+        .limit(PAGE_SIZE)
     )
     posts = result.scalars().all()
-    return templates.TemplateResponse("blog/index.html", {"request": request, "posts": posts})
+    return templates.TemplateResponse(
+        "blog/index.html",
+        {
+            "request": request,
+            "posts": posts,
+            "page": page,
+            "total_pages": total_pages,
+        },
+    )
 
 
 @router.get("/{slug}", response_class=HTMLResponse)

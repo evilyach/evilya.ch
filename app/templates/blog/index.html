@@ -29,5 +29,23 @@
   {% else %}
     <p class="empty-state">No posts yet. Check back soon.</p>
   {% endif %}
+
+  {% if total_pages > 1 %}
+  <nav class="pagination">
+    {% if page > 1 %}
+      <a href="/blog?page={{ page - 1 }}" class="pagination-link">&larr; Newer</a>
+    {% else %}
+      <span class="pagination-link pagination-disabled">&larr; Newer</span>
+    {% endif %}
+
+    <span class="pagination-info">{{ page }} / {{ total_pages }}</span>
+
+    {% if page < total_pages %}
+      <a href="/blog?page={{ page + 1 }}" class="pagination-link">Older &rarr;</a>
+    {% else %}
+      <span class="pagination-link pagination-disabled">Older &rarr;</span>
+    {% endif %}
+  </nav>
+  {% endif %}
 </section>
 {% endblock %}

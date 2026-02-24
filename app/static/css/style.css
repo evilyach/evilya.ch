@@ -686,6 +686,38 @@ main.container {
   margin-bottom: 1rem;
 }
 
+/* ── Pagination ─────────────────────────────────────────────────────────── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.pagination-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.pagination-link:hover {
+  text-decoration: underline;
+}
+
+.pagination-disabled {
+  color: var(--fg-muted);
+  cursor: default;
+  font-size: 0.9rem;
+}
+
+.pagination-info {
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+}
+
 /* ── Responsive ────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
   html { font-size: 16px; }
