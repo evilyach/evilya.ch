@@ -1,108 +1,15 @@
 from fastapi import APIRouter, Depends, Form, HTTPException, Request, status
 from fastapi.responses import HTMLResponse, RedirectResponse
-from app.templates import templates
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.auth import create_access_token, get_admin_user, verify_password
-from app.config import settings
+from app.auth import get_admin_user
 from app.database import get_db
-from app.models import PageView, Post
+from app.models import Post
+from app.templates import templates
 from app.utils import auto_excerpt, slugify
 
-router = APIRouter(prefix="/admin")
-
-
-# ── Auth ────────────────────────────────────────────────────────────────────
-
-
-@router.get("/login", response_class=HTMLResponse)
-async def login_page(request: Request):
-    return templates.TemplateResponse(
-        "admin/login.html", {"request": request, "error": None}
-    )
-
-
-@router.post("/login")
-async def login(
-    request: Request,
-    username: str = Form(...),
-    password: str = Form(...),
-):
-    if username != settings.admin_username or not verify_password(
-        password, settings.admin_password_hash
-    ):
-        return templates.TemplateResponse(
-            "admin/login.html",
-            {"request": request, "error": "Invalid credentials"},
-            status_code=status.HTTP_401_UNAUTHORIZED,
-        )
-    token = create_access_token({"sub": username})
-    response = RedirectResponse(url="/admin", status_code=status.HTTP_302_FOUND)
-    response.set_cookie(
-        "access_token",
-        token,
-        httponly=True,
-        samesite="lax",
-        max_age=settings.jwt_expire_hours * 3600,
-    )
-    return response
-
-
-@router.get("/logout")
-async def logout():
-    response = RedirectResponse(url="/admin/login", status_code=status.HTTP_302_FOUND)
-    response.delete_cookie("access_token")
-    return response
-
-
-# ── Dashboard ───────────────────────────────────────────────────────────────
-
-
-@router.get("", response_class=HTMLResponse)
-async def dashboard(
-    request: Request,
-    db: AsyncSession = Depends(get_db),
-    admin: str = Depends(get_admin_user),
-):
-    total_views_result = await db.execute(select(func.count()).select_from(PageView))
-    total_views = total_views_result.scalar_one()
-
-    unique_visitors_result = await db.execute(
-        select(func.count(func.distinct(PageView.ip_hash))).select_from(PageView)
-    )
-    unique_visitors = unique_visitors_result.scalar_one()
-
-    total_posts_result = await db.execute(select(func.count()).select_from(Post))
-    total_posts = total_posts_result.scalar_one()
-
-    published_posts_result = await db.execute(
-        select(func.count()).select_from(Post).where(Post.published == True)
-    )
-    published_posts = published_posts_result.scalar_one()
-
-    top_posts_result = await db.execute(
-        select(Post)
-        .where(Post.published == True)
-        .order_by(Post.views_count.desc())
-        .limit(5)
-    )
-    top_posts = top_posts_result.scalars().all()
-
-    return templates.TemplateResponse(
-        "admin/dashboard.html",
-        {
-            "request": request,
-            "total_views": total_views,
-            "unique_visitors": unique_visitors,
-            "total_posts": total_posts,
-            "published_posts": published_posts,
-            "top_posts": top_posts,
-        },
-    )
-
-
-# ── Posts list ──────────────────────────────────────────────────────────────
+router = APIRouter()
 
 
 @router.get("/posts", response_class=HTMLResponse)
@@ -116,9 +23,6 @@ async def posts_list(
     return templates.TemplateResponse(
         "admin/posts.html", {"request": request, "posts": posts}
     )
-
-
-# ── Create post ─────────────────────────────────────────────────────────────
 
 
 @router.get("/posts/new", response_class=HTMLResponse)
@@ -164,9 +68,6 @@ async def create_post(
     return RedirectResponse(url="/admin/posts", status_code=status.HTTP_302_FOUND)
 
 
-# ── Edit post ────────────────────────────────────────────────────────────────
-
-
 @router.get("/posts/{post_id}/edit", response_class=HTMLResponse)
 async def edit_post_form(
     post_id: int,
@@ -201,7 +102,6 @@ async def update_post(
         raise HTTPException(status_code=404, detail="Post not found")
 
     final_slug = slug.strip() or slugify(title)
-    # Check slug uniqueness (excluding current post)
     existing = await db.execute(
         select(Post).where(Post.slug == final_slug, Post.id != post_id)
     )
@@ -225,9 +125,6 @@ async def update_post(
     return RedirectResponse(url="/admin/posts", status_code=status.HTTP_302_FOUND)
 
 
-# ── Delete post ──────────────────────────────────────────────────────────────
-
-
 @router.post("/posts/{post_id}/delete")
 async def delete_post(
     post_id: int,
@@ -241,9 +138,6 @@ async def delete_post(
     await db.delete(post)
     await db.commit()
     return RedirectResponse(url="/admin/posts", status_code=status.HTTP_302_FOUND)
-
-
-# ── Toggle publish ───────────────────────────────────────────────────────────
 
 
 @router.post("/posts/{post_id}/toggle")
