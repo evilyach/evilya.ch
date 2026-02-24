@@ -28,6 +28,7 @@ alembic/versions/*.pyc
 
 # Logs
 *.log
+logs/
 
 # Docker
 postgres_data/

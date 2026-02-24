@@ -1,11 +1,15 @@
 """Seed script: inserts a test blog post into the database."""
 
 import asyncio
+import logging
 
 from sqlalchemy import select
 
 from app.database import AsyncSessionLocal
 from app.models import Post
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(message)s")
+logger = logging.getLogger(__name__)
 
 
 TEST_POST = Post(
@@ -44,12 +48,12 @@ async def main() -> None:
     async with AsyncSessionLocal() as session:
         existing = await session.scalar(select(Post).where(Post.slug == TEST_POST.slug))
         if existing:
-            print("Test post already exists, skipping.")
+            logger.info("Test post already exists, skipping.")
             return
 
         session.add(TEST_POST)
         await session.commit()
-        print(f"Created test post: '{TEST_POST.title}' (slug: {TEST_POST.slug})")
+        logger.info("Created test post: '%s' (slug: %s)", TEST_POST.title, TEST_POST.slug)
 
 
 if __name__ == "__main__":

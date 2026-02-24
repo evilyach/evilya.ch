@@ -2,9 +2,12 @@ from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
+from app.logging_config import configure_logging
 from app.middleware import AnalyticsMiddleware
 from app.routers import admin, blog, feed, public
 from app.templates import templates
+
+configure_logging()
 
 app = FastAPI(title=settings.site_title, docs_url=None, redoc_url=None)
 
