@@ -1,3 +1,4 @@
+import re
 from datetime import datetime
 from typing import Optional
 
@@ -14,26 +15,15 @@ class PostCreate(BaseModel):
     @field_validator("slug")
     @classmethod
     def slug_must_be_valid(cls, v: str) -> str:
-        import re
         if not re.match(r"^[a-z0-9]+(?:-[a-z0-9]+)*$", v):
-            raise ValueError("Slug must be lowercase letters, numbers, and hyphens only")
+            raise ValueError(
+                "Slug must be lowercase letters, numbers, and hyphens only"
+            )
         return v
 
 
-class PostUpdate(BaseModel):
-    title: str
-    slug: str
-    content: str
-    excerpt: str = ""
-    published: bool = False
-
-    @field_validator("slug")
-    @classmethod
-    def slug_must_be_valid(cls, v: str) -> str:
-        import re
-        if not re.match(r"^[a-z0-9]+(?:-[a-z0-9]+)*$", v):
-            raise ValueError("Slug must be lowercase letters, numbers, and hyphens only")
-        return v
+class PostUpdate(PostCreate):
+    pass
 
 
 class PostRead(BaseModel):
