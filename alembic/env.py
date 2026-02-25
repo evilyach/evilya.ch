@@ -8,7 +8,7 @@ from app.config import settings
 from app.database import Base
 
 # Import models so Alembic can detect them
-import app.models  # noqa: F401
+import app.database.models  # noqa: F401
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.database.url)

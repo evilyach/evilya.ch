@@ -22,5 +22,5 @@ app.include_router(feed.router)
 
 
 @app.exception_handler(404)
-async def not_found_handler(request: Request, exc):
+async def not_found_handler(request: Request, exc: type[Exception]):
     return templates.TemplateResponse("404.html", {"request": request}, status_code=404)

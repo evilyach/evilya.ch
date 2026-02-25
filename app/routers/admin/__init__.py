@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import get_admin_user
 from app.database import get_db
-from app.models import PageView, Post
+from app.database.models import PageView, Post
 from app.routers.admin import auth, posts
 from app.templates import templates
 

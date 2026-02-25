@@ -1,19 +1,20 @@
 import logging
 
-from starlette.middleware.base import BaseHTTPMiddleware
+from app.database import AsyncSessionLocal
+from app.database.models import PageView
+from app.utils import hash_ip
+
+from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.requests import Request
 
 logger = logging.getLogger(__name__)
 
-from app.database import AsyncSessionLocal
-from app.models import PageView
-from app.utils import hash_ip
 
 SKIP_PREFIXES = ("/static", "/admin", "/feed.xml", "/favicon.ico")
 
 
 class AnalyticsMiddleware(BaseHTTPMiddleware):
-    async def dispatch(self, request: Request, call_next):
+    async def dispatch(self, request: Request, call_next: RequestResponseEndpoint):
         response = await call_next(request)
 
         path = request.url.path

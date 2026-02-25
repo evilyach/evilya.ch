@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import get_admin_user
 from app.database import get_db
-from app.models import Post
+from app.database.models import Post
 from app.templates import templates
 from app.utils import auto_excerpt, slugify
 

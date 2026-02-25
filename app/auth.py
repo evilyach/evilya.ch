@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta, timezone
-from typing import Optional
+from typing import Any
 
 import bcrypt
 from fastapi import Cookie, HTTPException, Request, status
@@ -16,7 +16,7 @@ def hash_password(plain: str) -> str:
     return bcrypt.hashpw(plain.encode(), bcrypt.gensalt()).decode()
 
 
-def create_access_token(data: dict) -> str:
+def create_access_token(data: dict[str, Any]) -> str:
     expire = datetime.now(timezone.utc) + timedelta(hours=settings.jwt_expire_hours)
     return jwt.encode(
         {**data, "exp": expire},
@@ -25,7 +25,7 @@ def create_access_token(data: dict) -> str:
     )
 
 
-def decode_token(token: str) -> Optional[dict]:
+def decode_token(token: str) -> dict[str, Any] | None:
     try:
         return jwt.decode(
             token, settings.secret_key, algorithms=[settings.jwt_algorithm]
@@ -35,8 +35,8 @@ def decode_token(token: str) -> Optional[dict]:
 
 
 def get_admin_user(
-    request: Request, access_token: Optional[str] = Cookie(default=None)
-):
+    request: Request, access_token: str | None = Cookie(default=None)
+) -> str:
     if not access_token:
         raise HTTPException(
             status_code=status.HTTP_302_FOUND,

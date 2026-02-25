@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
 from app.database import get_db
-from app.models import Post
+from app.database.models import Post
 from app.utils import auto_excerpt
 
 router = APIRouter()
@@ -25,6 +25,7 @@ async def rss_feed(db: AsyncSession = Depends(get_db)):
     posts = result.scalars().all()
 
     fg = FeedGenerator()
+
     fg.id(settings.site_url)
     fg.title(settings.site_title)
     fg.description(settings.site_description)

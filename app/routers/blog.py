@@ -4,7 +4,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.models import Post
+from app.database.models import Post
 from app.templates import templates
 from app.utils import render_markdown
 

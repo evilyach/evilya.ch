@@ -6,7 +6,7 @@ import logging
 from sqlalchemy import select
 
 from app.database import AsyncSessionLocal
-from app.models import Post
+from app.database.models import Post
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(message)s")
 logger = logging.getLogger(__name__)

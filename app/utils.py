@@ -27,6 +27,7 @@ def hash_ip(ip: str) -> str:
 
 def auto_excerpt(content: str, max_chars: int = 200) -> str:
     """Generate a plain-text excerpt from Markdown content."""
+
     # Strip Markdown syntax crudely for excerpt
     plain = re.sub(r"[#*_`>\[\]!]", "", content)
     plain = re.sub(r"\(https?://\S+\)", "", plain)
